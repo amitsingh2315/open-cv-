@@ -5,7 +5,7 @@
 
 ---
 
-# 🚗 Vehicle Image Classification using Deep Learning
+#  Vehicle Image Classification using Deep Learning
 
 ## 📖 Overview
 
@@ -36,7 +36,7 @@ Multiple deep learning architectures were evaluated, and the best-performing mod
 
 ---
 
-# 📂 Project Structure
+# Project Structure
 
 ```
 vehicle_project/
@@ -69,7 +69,7 @@ pip install torchmetrics
 
 ---
 
-# 📦 Dataset Setup
+#  Dataset Setup
 
 Extract the dataset.
 
@@ -89,7 +89,7 @@ Each folder contains images organized into their respective vehicle classes.
 
 ---
 
-# 🧹 Data Cleaning
+#  Data Cleaning
 
 Dataset cleaning is performed using the **CleanVision** library.
 
@@ -105,7 +105,7 @@ Removing these images improves overall dataset quality before training.
 
 ---
 
-# 🖼️ Image Preprocessing
+# Image Preprocessing
 
 Images are preprocessed before training by applying:
 
@@ -118,7 +118,7 @@ These preprocessing steps help improve model generalization.
 
 ---
 
-# 🤖 Model Training
+# Model Training
 
 The following deep learning architectures were evaluated:
 
@@ -172,7 +172,7 @@ These metrics help analyze performance across all vehicle classes.
 
 ---
 
-# 📈 Results
+# Results
 
 The best-performing model is selected automatically after comparing all trained architectures.
 
@@ -188,7 +188,7 @@ Example metrics include:
 
 ---
 
-# 🚀 Export Model to ONNX
+#Export Model to ONNX
 
 The trained PyTorch model is exported using:
 
@@ -206,7 +206,7 @@ The ONNX format enables deployment across multiple platforms and inference engin
 
 ---
 
-# ✅ Verify ONNX Model
+# Verify ONNX Model
 
 The exported ONNX model is verified using **ONNX Runtime**.
 
@@ -227,7 +227,7 @@ onnx.checker.check_model(onnx_model)
 
 ---
 
-# 🔍 Run Prediction
+#  Run Prediction
 
 To test the trained model:
 
@@ -243,7 +243,7 @@ The model will output the predicted vehicle class for each image.
 
 ---
 
-# 📸 Sample Results
+# Sample Results
 
 Add your output screenshots below.
 
@@ -261,7 +261,7 @@ Add your output screenshots below.
 
 ---
 
-# 🛠 Technologies Used
+#  Technologies Used
 
 - Python
 - PyTorch
@@ -276,7 +276,7 @@ Add your output screenshots below.
 
 ---
 
-# 📌 Future Improvements
+#  Future Improvements
 
 - Increase dataset size
 - Train for more epochs
@@ -287,7 +287,7 @@ Add your output screenshots below.
 
 ---
 
-# 👨‍💻 Author
+#  Author
 
 **Amit Singh**
 
@@ -295,4 +295,4 @@ B.Tech Computer Science and Engineering
 
 ---
 
-## ⭐ If you found this project useful, consider giving it a star.
+##  If you found this project useful, consider giving it a star.
