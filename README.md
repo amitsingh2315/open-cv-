@@ -1,30 +1,45 @@
-```markdown
-Author: Amit Singh  
-Assignment: i2v Systems Computer Vision Task
-
 # Vehicle Image Classification using Deep Learning
 
-** ## Overview
-This project builds a deep learning model to classify different types of vehicles from images.  
-The dataset contains vehicle categories such as auto-rickshaw, bicycle, bus, car, truck, van, and others.
-
-The complete pipeline includes:
-
-- Dataset analysis
-- Data cleaning
-- Image preprocessing
-- Model training
-- Model evaluation
-- Model export to ONNX format
-- ONNX model verification and inference
-
-Multiple deep learning architectures were tested, and the best performing model was selected for the final system.
+**Author:** Amit Singh  
+**Assignment:** i2v Systems Computer Vision Task
 
 ---
 
-## Project Structure
-vehicle_project/
+# 🚗 Vehicle Image Classification using Deep Learning
 
+## 📖 Overview
+
+This project builds a **Deep Learning-based Vehicle Image Classification System** capable of recognizing different types of vehicles from images.
+
+The dataset contains multiple vehicle categories including:
+
+- Auto Rickshaw
+- Bicycle
+- Bus
+- Car
+- Truck
+- Van
+- Other vehicle classes
+
+The complete project pipeline includes:
+
+- Dataset Analysis
+- Data Cleaning
+- Image Preprocessing
+- Model Training
+- Model Evaluation
+- ONNX Model Export
+- ONNX Model Verification
+- Image Inference
+
+Multiple deep learning architectures were evaluated, and the best-performing model was selected for deployment.
+
+---
+
+# 📂 Project Structure
+
+```
+vehicle_project/
 │
 ├── vehicle_classification.ipynb
 ├── vehicle_model.onnx
@@ -32,18 +47,17 @@ vehicle_project/
 ├── README.md
 ├── report.pdf
 ├── vehicle_dataset/
-│ ├── train/
-│ └── val/
+│   ├── train/
+│   └── val/
+│
 └── verification_images/
-
-
-
+```
 
 ---
 
-## Installation
+# ⚙️ Installation
 
-Install the required libraries before running the notebook.
+Install the required Python libraries before running the notebook.
 
 ```bash
 pip install torch torchvision torchaudio
@@ -51,158 +65,234 @@ pip install scikit-learn seaborn matplotlib
 pip install cleanvision
 pip install onnx onnxruntime
 pip install torchmetrics
-
-
-Dataset Setup
-unzip dataset.zip
-
-The dataset structure should look like:
-The dataset structure should look like:
-
-vehicle\_dataset/
-├── train/
-└── val/
-Each folder contains images of different vehicle classes.
+```
 
 ---
 
+# 📦 Dataset Setup
 
+Extract the dataset.
 
+```bash
+unzip dataset.zip
+```
 
-## Data Cleaning
+Dataset structure:
 
-Dataset cleaning is performed using the CleanVision library.
+```
+vehicle_dataset/
+├── train/
+└── val/
+```
+
+Each folder contains images organized into their respective vehicle classes.
+
+---
+
+# 🧹 Data Cleaning
+
+Dataset cleaning is performed using the **CleanVision** library.
 
 The following issues are automatically detected:
 
-Near duplicate images
+- Near duplicate images
+- Blurry images
+- Odd image sizes
+- Unusual aspect ratios
+- Other problematic images
 
-Blurry images
+Removing these images improves overall dataset quality before training.
 
-Odd image sizes
+---
 
-Unusual aspect ratios
+# 🖼️ Image Preprocessing
 
-Problematic images are removed to improve the dataset quality before training.
+Images are preprocessed before training by applying:
 
+- Resize
+- Normalization
+- Tensor Conversion
+- Data Augmentation (during training)
 
+These preprocessing steps help improve model generalization.
 
+---
 
+# 🤖 Model Training
 
+The following deep learning architectures were evaluated:
 
-## Model Training
-The project evaluates multiple deep learning models:
+- ResNet18
+- EfficientNet-B0
+- MobileNetV3
 
-ResNet18
+### Hyperparameter Tuning
 
-EfficientNet-B0
+Different combinations were tested:
 
-MobileNetV3
+**Learning Rates**
 
-Hyperparameter tuning is performed using different:
+- 0.001
+- 0.0005
+- 0.0001
 
-learning rates (0.001, 0.0005, 0.0001)
+**Batch Sizes**
 
-batch sizes (16, 32)
+- 16
+- 32
 
-The model with the best validation accuracy is automatically selected for final training.
+The model with the highest validation accuracy was selected.
 
-Training settings:
+### Training Configuration
 
-Loss Function: CrossEntropyLoss
+| Parameter | Value |
+|-----------|--------|
+| Loss Function | CrossEntropyLoss |
+| Optimizer | Adam |
+| Epochs | 10 |
 
-Optimizer: Adam
+---
 
-Epochs: 10
+# 📊 Model Evaluation
 
+The trained model is evaluated using:
 
-
-
-
-
-## Model Evaluation
-The model is evaluated on the validation dataset using:
-
-Accuracy
-
-Precision
-
-Recall
-
-F1-score
-
-mAP (Mean Average Precision)
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- Mean Average Precision (mAP)
 
 Additional visualizations include:
 
-Confusion Matrix
+- Confusion Matrix
+- Training & Validation Learning Curves
 
-Learning Curve
+These metrics help analyze performance across all vehicle classes.
 
-These metrics help analyze the model's performance across all classes.
+---
 
+# 📈 Results
 
+The best-performing model is selected automatically after comparing all trained architectures.
 
+Example metrics include:
 
+- Validation Accuracy
+- Precision
+- Recall
+- F1-Score
+- mAP
 
-##  Export Model to ONNX
+> Replace these values with your actual results if required.
 
+---
+
+# 🚀 Export Model to ONNX
+
+The trained PyTorch model is exported using:
+
+```python
 torch.onnx.export(...)
-The exported model file:
-vehicle\_model.onnx
-This format allows the model to be deployed in different environments.
+```
 
+Generated model:
 
+```
+vehicle_model.onnx
+```
 
+The ONNX format enables deployment across multiple platforms and inference engines.
 
+---
 
+# ✅ Verify ONNX Model
 
-## Verify ONNX Model 
-
-The ONNX model is verified using ONNX Runtime.
+The exported ONNX model is verified using **ONNX Runtime**.
 
 Verification steps include:
 
-ONNX model validation
+- ONNX model validation
+- Dummy input inference
+- Real image inference
 
-Dummy input inference test
+Example:
 
-Real image inference test
+```python
+import onnx
 
-Example verification code:
+onnx_model = onnx.load("vehicle_model.onnx")
 onnx.checker.check_model(onnx_model)
+```
 
+---
 
+# 🔍 Run Prediction
 
+To test the trained model:
 
+1. Place images inside:
 
+```
+verification_images/
+```
 
+2. Run the notebook or inference script.
 
-## Run Prediction
+The model will output the predicted vehicle class for each image.
 
-To test the model on images:
+---
 
-Place images inside the verification_images folder.
+# 📸 Sample Results
 
-Run the inference script or notebook cell.
+Add your output screenshots below.
 
-The model will output the predicted vehicle class.
+```markdown
+![Prediction 1](image1.png)
 
-**
+![Prediction 2](image2.png)
 
-![alt text](image.png)
-![alt text](image.png)
-![alt text](image.png)
-![alt text](image.png)
+![Prediction 3](image3.png)
 
+![Prediction 4](image4.png)
+```
 
+> Replace the filenames with your actual screenshots.
 
+---
 
+# 🛠 Technologies Used
 
+- Python
+- PyTorch
+- TorchVision
+- CleanVision
+- ONNX
+- ONNX Runtime
+- TorchMetrics
+- Scikit-learn
+- Matplotlib
+- Seaborn
 
-Author
+---
 
-Amit Singh
+# 📌 Future Improvements
+
+- Increase dataset size
+- Train for more epochs
+- Fine-tune larger pretrained models
+- Deploy using FastAPI
+- TensorRT optimization
+- Real-time webcam inference
+
+---
+
+# 👨‍💻 Author
+
+**Amit Singh**
+
 B.Tech Computer Science and Engineering
 
+---
 
+## ⭐ If you found this project useful, consider giving it a star.
