@@ -245,7 +245,6 @@ The model will output the predicted vehicle class for each image.
 
 # Sample Results
 
-Add your output screenshots below.
 
 ```markdown
 ![Prediction 1](image1.png)
@@ -257,7 +256,6 @@ Add your output screenshots below.
 ![Prediction 4](image4.png)
 ```
 
-> Replace the filenames with your actual screenshots.
 
 ---
 
